@@ -116,6 +116,7 @@ Partial Class PatientForm
         '
         'patientview
         '
+        Me.patientview.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.patientview.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ID, Me.fname, Me.lname, Me.dob, Me.sex, Me.phonenum, Me.street, Me.barangay, Me.city, Me.province, Me.email})
         Me.patientview.FullRowSelect = True
         Me.patientview.GridLines = True
@@ -807,6 +808,7 @@ Partial Class PatientForm
         '
         'txtid
         '
+        Me.txtid.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtid.BackColor = System.Drawing.Color.Black
         Me.txtid.ForeColor = System.Drawing.Color.FromArgb(CType(CType(72, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(176, Byte), Integer))
         Me.txtid.Location = New System.Drawing.Point(506, 336)
@@ -819,6 +821,7 @@ Partial Class PatientForm
         '
         'piclogout
         '
+        Me.piclogout.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.piclogout.BackColor = System.Drawing.SystemColors.Control
         Me.piclogout.ErrorImage = Global.ClinicSystem.My.Resources.Resources.logout
         Me.piclogout.Image = Global.ClinicSystem.My.Resources.Resources.logout
@@ -897,7 +900,7 @@ Partial Class PatientForm
         Me.Controls.Add(Me.patientview)
         Me.Controls.Add(Me.Panel2)
         Me.Font = New System.Drawing.Font("Candara", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "PatientForm"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen

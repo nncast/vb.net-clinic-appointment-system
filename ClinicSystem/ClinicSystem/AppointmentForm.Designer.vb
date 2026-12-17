@@ -98,6 +98,7 @@ Partial Class AppointmentForm
         '
         'ShapeContainer1
         '
+        Me.ShapeContainer1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer1.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer1.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer1.Name = "ShapeContainer1"
@@ -607,6 +608,7 @@ Partial Class AppointmentForm
         '
         'appointmentlist
         '
+        Me.appointmentlist.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.appointmentlist.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.number, Me.apttype, Me.doc, Me.proreq, Me.adate, Me.atime, Me.notes, Me.id})
         Me.appointmentlist.FullRowSelect = True
         Me.appointmentlist.GridLines = True
@@ -658,6 +660,7 @@ Partial Class AppointmentForm
         '
         'txtid
         '
+        Me.txtid.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtid.BackColor = System.Drawing.Color.Black
         Me.txtid.ForeColor = System.Drawing.Color.FromArgb(CType(CType(72, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(176, Byte), Integer))
         Me.txtid.Location = New System.Drawing.Point(512, 334)
@@ -689,6 +692,7 @@ Partial Class AppointmentForm
         '
         'piclogout
         '
+        Me.piclogout.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.piclogout.BackColor = System.Drawing.SystemColors.Control
         Me.piclogout.ErrorImage = Global.ClinicSystem.My.Resources.Resources.logout
         Me.piclogout.Image = Global.ClinicSystem.My.Resources.Resources.logout
@@ -717,7 +721,7 @@ Partial Class AppointmentForm
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.ShapeContainer1)
         Me.Font = New System.Drawing.Font("Candara", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "AppointmentForm"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
