@@ -29,7 +29,14 @@ Public Module Responsive
     Public Sub Hold(window As Form)
         If window Is Nothing Then Return
         If Not window.TopLevel Then Return
-        window.MinimumSize = window.Size
+
+        ' Never below the size this layout was drawn for, but never larger
+        ' than the screen either: a window drawn for a wide monitor must
+        ' still be movable and closable on a smaller one.
+        Dim room As Rectangle = Screen.FromControl(window).WorkingArea
+        window.MinimumSize = New Size(
+            Math.Min(window.Width, room.Width),
+            Math.Min(window.Height, room.Height))
     End Sub
 
     ' Keeps a drawn shape in step with its panel. Remembers the panel's size
