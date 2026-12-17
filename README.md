@@ -37,7 +37,7 @@ It features user authentication for both admin and patient roles, and supports s
 - Login and registration for admin and patient roles
 - Role-based access with separate views
 - CRUD functionality for managing appointments and records
-- Windows Forms interface
+- Windows Forms interface that can be resized and maximised: the record list takes the extra room
 
 ## Development environment
 
