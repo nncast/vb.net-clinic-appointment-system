@@ -115,6 +115,28 @@ CREATE TABLE `tblpatientaddress` (
 
 insert  into `tblpatientaddress`(`id`,`patientid`,`street`,`barangay`,`city`,`province`) values (1,1,'aa','ab','ac','ad'),(2,2,'ba','bb','bc','bd'),(3,3,'ca','cb','cc','cd'),(4,4,'da','db','dc','dd'),(5,5,'abc','def','ghi','jklm');
 
+/*Table structure for table `tblactivitylog` */
+
+/* The audit trail. Every save, edit and delete that goes through the logic
+   modules writes one line here. Two kinds of people sign in (admins in
+   tbladmin, patients in tblpatient), so the actor is stored as a role and an
+   id rather than one foreign key: that also means deleting a patient does not
+   erase the record that they were deleted. */
+
+DROP TABLE IF EXISTS `tblactivitylog`;
+
+CREATE TABLE `tblactivitylog` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `actorrole` varchar(20) NOT NULL DEFAULT 'System',
+  `actorid` int(11) DEFAULT NULL,
+  `module` varchar(100) NOT NULL,
+  `action` varchar(100) NOT NULL,
+  `recordid` int(11) DEFAULT NULL,
+  `loggedat` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_activitylog_loggedat` (`loggedat`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
 /*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;

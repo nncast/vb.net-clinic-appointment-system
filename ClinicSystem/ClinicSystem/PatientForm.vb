@@ -77,36 +77,16 @@
         txtpassword.Clear()
     End Sub
 
-    Private Function validfields() As Boolean
-        Dim dob As Date
-
+    ' Only what this form can see: that the boxes are filled in and the date
+    ' is a real one. Everything else is checked in PatientLogic.
+    Private Function validfields(ByRef dob As Date) As Boolean
         If txtfname.Text.Trim() = "" Or txtlname.Text.Trim() = "" Or Not txtdob.MaskCompleted Or cmbsex.SelectedIndex = -1 Or Not txtphonenum.MaskCompleted Or txtstreet.Text.Trim() = "" Or txtbarangay.Text.Trim() = "" Or txtcity.Text.Trim() = "" Or txtprovince.Text.Trim() = "" Or txtemail.Text.Trim() = "" Then
             MsgBox("All fields are required!", MsgBoxStyle.Critical, "Validation Error")
             Return False
         End If
 
-        If Not TryGetDate(txtdob, dob) OrElse dob > Today Then
+        If Not TryGetDate(txtdob, dob) Then
             MsgBox("Enter a valid date of birth (YYYY-MM-DD).", MsgBoxStyle.Critical, "Validation Error")
-            Return False
-        End If
-
-        If Not IsValidEmail(txtemail.Text.Trim()) Then
-            MsgBox("Enter a valid email address, e.g. name@example.com.", MsgBoxStyle.Critical, "Validation Error")
-            Return False
-        End If
-
-        Dim password As String = txtpassword.Text.Trim()
-        If adding And password = "" Then
-            MsgBox("A password is required for a new patient.", MsgBoxStyle.Critical, "Validation Error")
-            Return False
-        End If
-        If password <> "" And password.Length < MinPasswordLength Then
-            MsgBox("Password must be at least " & MinPasswordLength & " characters.", MsgBoxStyle.Critical, "Validation Error")
-            Return False
-        End If
-
-        If CInt(GetValue("SELECT COUNT(*) FROM tblpatient WHERE email = @e AND id <> @id", P("@e", txtemail.Text.Trim()), P("@id", If(updating, ptid, -1)))) > 0 Then
-            MsgBox("Another patient already uses this email.", MsgBoxStyle.Critical, "Validation Error")
             Return False
         End If
 
@@ -134,37 +114,30 @@
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         If Not (adding Or updating) Then Exit Sub
-        If Not validfields() Then Exit Sub
-
 
         Dim dob As Date
-        TryGetDate(txtdob, dob)
-        Dim password As String = txtpassword.Text.Trim()
+        If Not validfields(dob) Then Exit Sub
+
+        Dim d As New PatientLogic.PatientDetails With {
+            .FirstName = txtfname.Text.Trim(),
+            .LastName = txtlname.Text.Trim(),
+            .DateOfBirth = dob,
+            .Sex = cmbsex.Text.Trim(),
+            .Phone = txtphonenum.Text.Trim(),
+            .Email = txtemail.Text.Trim(),
+            .Password = txtpassword.Text.Trim(),
+            .Street = txtstreet.Text.Trim(),
+            .Barangay = txtbarangay.Text.Trim(),
+            .City = txtcity.Text.Trim(),
+            .Province = txtprovince.Text.Trim()
+        }
 
         Try
-            BeginTransaction()
-            If adding Then
-                Execute("INSERT INTO tblpatient (fname, lname, dob, sex, phonenum, email, password) VALUES (@fname, @lname, @dob, @sex, @phone, @email, @password)",
-                        P("@fname", txtfname.Text.Trim()), P("@lname", txtlname.Text.Trim()), P("@dob", dob.ToString("yyyy-MM-dd")), P("@sex", cmbsex.Text.Trim()),
-                        P("@phone", txtphonenum.Text.Trim()), P("@email", txtemail.Text.Trim()), P("@password", HashPassword(password)))
-                ptid = GetLastInsertedID()
-            Else
-                Execute("UPDATE tblpatient SET fname = @fname, lname = @lname, dob = @dob, sex = @sex, phonenum = @phone, email = @email WHERE id = @id",
-                        P("@fname", txtfname.Text.Trim()), P("@lname", txtlname.Text.Trim()), P("@dob", dob.ToString("yyyy-MM-dd")), P("@sex", cmbsex.Text.Trim()),
-                        P("@phone", txtphonenum.Text.Trim()), P("@email", txtemail.Text.Trim()), P("@id", ptid))
-                ' A blank password box keeps the current password.
-                If password <> "" Then
-                    Execute("UPDATE tblpatient SET password = @password WHERE id = @id", P("@password", HashPassword(password)), P("@id", ptid))
-                End If
-            End If
-
-            ' patientid is unique, so this inserts the address if it was missing and updates it otherwise.
-            Execute("INSERT INTO tblpatientaddress (patientid, street, barangay, city, province) VALUES (@id, @street, @barangay, @city, @province) " &
-                    "ON DUPLICATE KEY UPDATE street = VALUES(street), barangay = VALUES(barangay), city = VALUES(city), province = VALUES(province)",
-                    P("@id", ptid), P("@street", txtstreet.Text.Trim()), P("@barangay", txtbarangay.Text.Trim()), P("@city", txtcity.Text.Trim()), P("@province", txtprovince.Text.Trim()))
-            CommitTransaction()
+            PatientLogic.SavePatient(If(adding, 0, ptid), d)
+        Catch ex As ApplicationException
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "Validation Error")
+            Exit Sub
         Catch ex As Exception
-            RollbackTransaction()
             MsgBox("Could not save the patient: " & ex.Message, MsgBoxStyle.Critical, "Error")
             Exit Sub
         End Try
@@ -214,14 +187,27 @@
         Else
             If MsgBox("Are you sure you want to delete this patient? Their address and appointments will also be deleted.", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Confirm Delete") = MsgBoxResult.Yes Then
                 ' The address and appointments go with it (ON DELETE CASCADE).
-                If SetQuery("DELETE FROM tblpatient WHERE id = @id", P("@id", ptid)) Then
-                    fill()
-                    clearfields()
-                    ptid = Nothing
-                    Toast.Notify("Patient deleted successfully!")
-                End If
+                Try
+                    PatientLogic.DeletePatient(ptid)
+                Catch ex As ApplicationException
+                    MsgBox(ex.Message, MsgBoxStyle.Critical, "Validation Error")
+                    Exit Sub
+                Catch ex As Exception
+                    MsgBox("Could not delete the patient: " & ex.Message, MsgBoxStyle.Critical, "Error")
+                    Exit Sub
+                End Try
+
+                fill()
+                clearfields()
+                ptid = Nothing
+                Toast.Notify("Patient deleted successfully!")
             End If
         End If
+    End Sub
+
+    Private Sub btnactivitylog_Click(sender As Object, e As EventArgs) Handles btnactivitylog.Click
+        ActivityLogForm.fill()
+        ActivityLogForm.ShowDialog(Me)
     End Sub
 
     Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click

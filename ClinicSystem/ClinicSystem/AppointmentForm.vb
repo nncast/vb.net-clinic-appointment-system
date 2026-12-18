@@ -71,9 +71,9 @@
         txtreason.Clear()
     End Sub
 
-    Private Function validfields() As Boolean
-        Dim appointmentDate As Date
-
+    ' Only what this form can see: that every box has something in it and the
+    ' date is a real one. The clinic's rules live in AppointmentLogic.
+    Private Function validfields(ByRef appointmentDate As Date) As Boolean
         If cmbapttype.SelectedIndex = -1 Or cmbdoctor.SelectedIndex = -1 Or cmbprocedurereq.SelectedIndex = -1 Or Not txtdate.MaskCompleted Or cmbtime.SelectedIndex = -1 Or txtreason.Text.Trim = Nothing Then
             MsgBox("All fields are required!", MsgBoxStyle.Information + MsgBoxStyle.OkOnly, "Missing Information")
             Return False
@@ -81,20 +81,6 @@
 
         If Not TryGetDate(txtdate, appointmentDate) Then
             MsgBox("Enter a valid appointment date (YYYY-MM-DD).", MsgBoxStyle.Exclamation, "Invalid Date")
-            Return False
-        End If
-
-        ' A past appointment can still be edited, but no appointment may be moved into the past.
-        If appointmentDate < Today AndAlso (adding OrElse appointmentDate.ToString("yyyy-MM-dd") <> originalDate) Then
-            MsgBox("The appointment date cannot be in the past.", MsgBoxStyle.Exclamation, "Invalid Date")
-            Return False
-        End If
-
-        ' A doctor can only see one patient per time slot.
-        Dim taken As Integer = CInt(GetValue("SELECT COUNT(*) FROM tblappointment WHERE doctorid = @doc AND appointmentdate = @d AND appointmenttime = @t AND id <> @id",
-                                             P("@doc", cmbdoctor.SelectedValue), P("@d", appointmentDate.ToString("yyyy-MM-dd")), P("@t", cmbtime.Text.Trim()), P("@id", If(updating, appointmentid, -1))))
-        If taken > 0 Then
-            MsgBox(cmbdoctor.Text & " already has an appointment at " & cmbtime.Text & " on " & appointmentDate.ToString("yyyy-MM-dd") & ". Please choose another time.", MsgBoxStyle.Exclamation, "Time Slot Taken")
             Return False
         End If
 
@@ -124,37 +110,42 @@
 
     Private Sub btnsave_click(sender As Object, e As EventArgs) Handles btnsave.Click
         If Not (adding Or updating) Then Exit Sub
-        If Not validfields() Then Exit Sub
 
         Dim appointmentDate As Date
-        TryGetDate(txtdate, appointmentDate)
+        If Not validfields(appointmentDate) Then Exit Sub
 
-        If adding Then
-            If SetQuery("INSERT INTO tblappointment (patientid, doctorid, appointmenttype, procedurereq, appointmentdate, appointmenttime, reason) VALUES (@pid, @doc, @type, @proc, @d, @t, @reason)",
-                        P("@pid", loggedinpatientid), P("@doc", cmbdoctor.SelectedValue), P("@type", cmbapttype.Text.Trim()), P("@proc", cmbprocedurereq.Text.Trim()),
-                        P("@d", appointmentDate.ToString("yyyy-MM-dd")), P("@t", cmbtime.Text.Trim()), P("@reason", txtreason.Text.Trim())) Then
-                fill()
-                disablebuttons()
-                clearfields()
-                pnlinput.Enabled = False
-                adding = False
-                Toast.Notify("Appointment saved successfully!")
+        Dim d As New AppointmentLogic.AppointmentDetails With {
+            .DoctorID = CInt(cmbdoctor.SelectedValue),
+            .AppointmentType = cmbapttype.Text.Trim(),
+            .ProcedureRequired = cmbprocedurereq.Text.Trim(),
+            .OnDate = appointmentDate,
+            .AtTime = cmbtime.Text.Trim(),
+            .Reason = txtreason.Text.Trim()
+        }
+
+        Try
+            If adding Then
+                AppointmentLogic.BookAppointment(loggedinpatientid, d)
+            Else
+                AppointmentLogic.UpdateAppointment(appointmentid, loggedinpatientid, d, originalDate)
             End If
-        ElseIf updating Then
-            ' patientid in the WHERE keeps a patient from changing someone else's appointment.
-            If SetQuery("UPDATE tblappointment SET appointmenttype = @type, procedurereq = @proc, appointmentdate = @d, appointmenttime = @t, reason = @reason, doctorid = @doc WHERE id = @id AND patientid = @pid",
-                        P("@type", cmbapttype.Text.Trim()), P("@proc", cmbprocedurereq.Text.Trim()), P("@d", appointmentDate.ToString("yyyy-MM-dd")),
-                        P("@t", cmbtime.Text.Trim()), P("@reason", txtreason.Text.Trim()), P("@doc", cmbdoctor.SelectedValue),
-                        P("@id", appointmentid), P("@pid", loggedinpatientid)) Then
-                fill()
-                disablebuttons()
-                clearfields()
-                pnlinput.Enabled = False
-                updating = False
-                appointmentid = Nothing
-                Toast.Notify("Appointment updated successfully!")
-            End If
-        End If
+        Catch ex As ApplicationException
+            MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Cannot Save")
+            Exit Sub
+        Catch ex As Exception
+            MsgBox("Could not save the appointment: " & ex.Message, MsgBoxStyle.Critical, "Error")
+            Exit Sub
+        End Try
+
+        Dim message As String = If(adding, "Appointment saved successfully!", "Appointment updated successfully!")
+        fill()
+        disablebuttons()
+        clearfields()
+        pnlinput.Enabled = False
+        adding = False
+        updating = False
+        appointmentid = Nothing
+        Toast.Notify(message)
     End Sub
 
     Private Sub btndelete_click(sender As Object, e As EventArgs) Handles btndelete.Click
@@ -164,12 +155,20 @@
         End If
 
         If MsgBox("Are you sure you want to delete this appointment?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Confirm Delete") = MsgBoxResult.Yes Then
-            If SetQuery("DELETE FROM tblappointment WHERE id = @id AND patientid = @pid", P("@id", appointmentid), P("@pid", loggedinpatientid)) Then
-                fill()
-                clearfields()
-                appointmentid = Nothing
-                Toast.Notify("Appointment deleted successfully!")
-            End If
+            Try
+                AppointmentLogic.DeleteAppointment(appointmentid, loggedinpatientid)
+            Catch ex As ApplicationException
+                MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Cannot Delete")
+                Exit Sub
+            Catch ex As Exception
+                MsgBox("Could not delete the appointment: " & ex.Message, MsgBoxStyle.Critical, "Error")
+                Exit Sub
+            End Try
+
+            fill()
+            clearfields()
+            appointmentid = Nothing
+            Toast.Notify("Appointment deleted successfully!")
         End If
     End Sub
 

@@ -40,37 +40,31 @@
             Exit Sub
         End If
 
-        If Not TryGetDate(txtdob, dob) OrElse dob > Today Then
+        If Not TryGetDate(txtdob, dob) Then
             MsgBox("Enter a valid date of birth (YYYY-MM-DD).", MsgBoxStyle.Exclamation, "Invalid Date")
             Exit Sub
         End If
 
-        If Not IsValidEmail(email) Then
-            MsgBox("Enter a valid email address, e.g. name@example.com.", MsgBoxStyle.Exclamation, "Invalid Email")
-            Exit Sub
-        End If
-
-        If password.Length < MinPasswordLength Then
-            MsgBox("Password must be at least " & MinPasswordLength & " characters.", MsgBoxStyle.Exclamation, "Weak Password")
-            Exit Sub
-        End If
-
-        If CInt(GetValue("SELECT COUNT(*) FROM tblpatient WHERE email = @e", P("@e", email))) > 0 Then
-            MsgBox("An account with this email already exists.", MsgBoxStyle.Exclamation, "Email Taken")
-            Exit Sub
-        End If
+        Dim d As New PatientLogic.PatientDetails With {
+            .FirstName = txtfname.Text.Trim(),
+            .LastName = txtlname.Text.Trim(),
+            .DateOfBirth = dob,
+            .Sex = cmbsex.SelectedItem.ToString(),
+            .Phone = txtphonenum.Text.Trim(),
+            .Email = email,
+            .Password = password,
+            .Street = street,
+            .Barangay = barangay,
+            .City = city,
+            .Province = province
+        }
 
         Try
-            BeginTransaction()
-            Execute("INSERT INTO tblpatient (fname, lname, dob, sex, phonenum, email, password) VALUES (@fname, @lname, @dob, @sex, @phone, @email, @password)",
-                    P("@fname", txtfname.Text.Trim()), P("@lname", txtlname.Text.Trim()), P("@dob", dob.ToString("yyyy-MM-dd")),
-                    P("@sex", cmbsex.SelectedItem.ToString()), P("@phone", txtphonenum.Text.Trim()), P("@email", email), P("@password", HashPassword(password)))
-            Dim patientid As Integer = GetLastInsertedID()
-            Execute("INSERT INTO tblpatientaddress (patientid, street, barangay, city, province) VALUES (@id, @street, @barangay, @city, @province)",
-                    P("@id", patientid), P("@street", street), P("@barangay", barangay), P("@city", city), P("@province", province))
-            CommitTransaction()
+            PatientLogic.SavePatient(0, d)
+        Catch ex As ApplicationException
+            MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Cannot Register")
+            Exit Sub
         Catch ex As Exception
-            RollbackTransaction()
             MsgBox("Registration failed: " & ex.Message, MsgBoxStyle.Critical, "Error")
             Exit Sub
         End Try

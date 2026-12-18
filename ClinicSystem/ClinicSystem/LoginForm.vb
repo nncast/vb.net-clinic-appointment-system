@@ -46,6 +46,9 @@
                 Dim admin As DataRow = ds.Tables("tbladmin").Rows(0)
                 If VerifyPassword(password, admin("password").ToString()) Then
                     UpgradeLegacyPassword("tbladmin", CInt(admin("id")), password, admin("password").ToString())
+                    ' The activity log records who acted, so remember which admin this is.
+                    loggedinadminid = CInt(admin("id"))
+                    loggedinpatientid = 0
                     clearfields()
                     Me.Hide()
                     PatientForm.Show()
@@ -66,6 +69,7 @@
             Dim patientid As Integer = CInt(patient("id"))
             UpgradeLegacyPassword("tblpatient", patientid, password, patient("password").ToString())
             loggedinpatientid = patientid
+            loggedinadminid = 0
 
             MsgBox("Login successful!", MsgBoxStyle.Information, "Welcome")
             clearfields()
