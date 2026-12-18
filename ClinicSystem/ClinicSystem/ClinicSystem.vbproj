@@ -104,6 +104,18 @@
     <Compile Include="ActivityLogForm.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="DlgAppointment.Designer.vb">
+      <DependentUpon>DlgAppointment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="DlgAppointment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DlgPatient.Designer.vb">
+      <DependentUpon>DlgPatient.vb</DependentUpon>
+    </Compile>
+    <Compile Include="DlgPatient.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="AppointmentLogic.vb" />
     <Compile Include="PatientLogic.vb" />
     <Compile Include="PatientForm.Designer.vb">
