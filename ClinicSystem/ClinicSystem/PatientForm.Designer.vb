@@ -88,6 +88,10 @@ Partial Class PatientForm
         Me.btnsave = New System.Windows.Forms.Button()
         Me.ShapeContainer4 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape5 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
+        Me.Panel8 = New System.Windows.Forms.Panel()
+        Me.btnactivitylog = New System.Windows.Forms.Button()
+        Me.ShapeContainer9 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
+        Me.RectangleShape9 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.btnnew = New System.Windows.Forms.Button()
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
@@ -745,6 +749,49 @@ Partial Class PatientForm
         '
         'Panel1
         '
+        Me.Panel8.Controls.Add(Me.btnactivitylog)
+        Me.Panel8.Controls.Add(Me.ShapeContainer9)
+        Me.Panel8.Location = New System.Drawing.Point(456, 321)
+        Me.Panel8.Name = "Panel8"
+        Me.Panel8.Size = New System.Drawing.Size(141, 63)
+        Me.Panel8.TabIndex = 33
+        '
+        'btnactivitylog
+        '
+        Me.btnactivitylog.BackColor = System.Drawing.Color.Black
+        Me.btnactivitylog.FlatAppearance.BorderColor = System.Drawing.Color.Black
+        Me.btnactivitylog.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnactivitylog.ForeColor = System.Drawing.Color.White
+        Me.btnactivitylog.Location = New System.Drawing.Point(10, 10)
+        Me.btnactivitylog.Name = "btnactivitylog"
+        Me.btnactivitylog.Size = New System.Drawing.Size(118, 37)
+        Me.btnactivitylog.TabIndex = 11
+        Me.btnactivitylog.Text = "Activity log"
+        Me.btnactivitylog.UseVisualStyleBackColor = False
+        '
+        'ShapeContainer9
+        '
+        Me.ShapeContainer9.Location = New System.Drawing.Point(0, 0)
+        Me.ShapeContainer9.Margin = New System.Windows.Forms.Padding(0)
+        Me.ShapeContainer9.Name = "ShapeContainer9"
+        Me.ShapeContainer9.Shapes.AddRange(New Microsoft.VisualBasic.PowerPacks.Shape() {Me.RectangleShape9})
+        Me.ShapeContainer9.Size = New System.Drawing.Size(141, 63)
+        Me.ShapeContainer9.TabIndex = 1
+        Me.ShapeContainer9.TabStop = False
+        '
+        'RectangleShape9
+        '
+        Me.RectangleShape9.BackColor = System.Drawing.Color.Black
+        Me.RectangleShape9.BorderColor = System.Drawing.Color.Black
+        Me.RectangleShape9.CornerRadius = 10
+        Me.RectangleShape9.FillColor = System.Drawing.Color.Black
+        Me.RectangleShape9.FillStyle = Microsoft.VisualBasic.PowerPacks.FillStyle.Solid
+        Me.RectangleShape9.Location = New System.Drawing.Point(3, 4)
+        Me.RectangleShape9.Name = "RectangleShape9"
+        Me.RectangleShape9.Size = New System.Drawing.Size(130, 46)
+        '
+        'Panel1
+        '
         Me.Panel1.Controls.Add(Me.locknew)
         Me.Panel1.Controls.Add(Me.btnnew)
         Me.Panel1.Controls.Add(Me.ShapeContainer1)
@@ -896,6 +943,7 @@ Partial Class PatientForm
         Me.Controls.Add(Me.Panel5)
         Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.pnlinput)
+        Me.Controls.Add(Me.Panel8)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.patientview)
         Me.Controls.Add(Me.Panel2)
@@ -977,6 +1025,10 @@ Partial Class PatientForm
     Friend WithEvents btnsave As System.Windows.Forms.Button
     Friend WithEvents ShapeContainer4 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape5 As Microsoft.VisualBasic.PowerPacks.RectangleShape
+    Friend WithEvents Panel8 As System.Windows.Forms.Panel
+    Friend WithEvents btnactivitylog As System.Windows.Forms.Button
+    Friend WithEvents ShapeContainer9 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
+    Friend WithEvents RectangleShape9 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
     Friend WithEvents locknew As System.Windows.Forms.PictureBox
     Friend WithEvents btnnew As System.Windows.Forms.Button
