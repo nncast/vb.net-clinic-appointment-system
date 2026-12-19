@@ -3,6 +3,7 @@
     Private adminTableExists As Boolean = True
 
     Private Sub LoginForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        AppIcon.Hook()
         Connect()
 
         ' Databases created before v0.1.1 have no admin table yet (see database/upgrade-v0.1.1.sql).

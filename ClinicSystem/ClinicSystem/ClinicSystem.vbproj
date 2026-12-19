@@ -8,6 +8,7 @@
     <OutputType>WinExe</OutputType>
     <StartupObject>ClinicSystem.My.MyApplication</StartupObject>
     <RootNamespace>ClinicSystem</RootNamespace>
+    <ApplicationIcon>evergreen.ico</ApplicationIcon>
     <AssemblyName>ClinicSystem</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <MyType>WindowsForms</MyType>
@@ -116,6 +117,7 @@
     <Compile Include="DlgPatient.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="AppIcon.vb" />
     <Compile Include="AppointmentLogic.vb" />
     <Compile Include="PatientLogic.vb" />
     <Compile Include="PatientForm.Designer.vb">
@@ -222,4 +224,7 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <ItemGroup>
+    <EmbeddedResource Include="evergreen.ico" />
+  </ItemGroup>
 </Project>
