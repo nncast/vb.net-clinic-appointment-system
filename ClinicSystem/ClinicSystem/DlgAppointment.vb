@@ -1,4 +1,6 @@
-﻿' Booking and changing an appointment both happen here. The caller sets
+﻿Imports Sash.UI.Controls
+
+' Booking and changing an appointment both happen here. The caller sets
 ' RecordID -- 0 to book, an appointment id to change -- and reads the
 ' DialogResult: OK means the appointment was written, anything else means
 ' nothing was.
@@ -11,11 +13,6 @@ Public Class DlgAppointment
     Private originalDate As String = ""
 
     Private Sub DlgAppointment_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        ' Only the listed choices are valid, so the boxes can't be typed into.
-        For Each box As ComboBox In {cmbapttype, cmbprocedurereq, cmbtime, cmbdoctor}
-            box.DropDownStyle = ComboBoxStyle.DropDownList
-        Next
-
         listdoctor()
 
         If RecordID > 0 Then
@@ -71,16 +68,8 @@ Public Class DlgAppointment
     ' Only what this dialog can see: that every box has something in it and
     ' the date is a real one. The clinic's rules live in AppointmentLogic.
     Private Function validfields(ByRef appointmentDate As Date) As Boolean
-        If cmbapttype.SelectedIndex = -1 Or cmbdoctor.SelectedIndex = -1 Or cmbprocedurereq.SelectedIndex = -1 Or Not txtdate.MaskCompleted Or cmbtime.SelectedIndex = -1 Or txtreason.Text.Trim = Nothing Then
-            MsgBox("All fields are required!", MsgBoxStyle.Information + MsgBoxStyle.OkOnly, "Missing Information")
-            Return False
-        End If
-
-        If Not TryGetDate(txtdate, appointmentDate) Then
-            MsgBox("Enter a valid appointment date (YYYY-MM-DD).", MsgBoxStyle.Exclamation, "Invalid Date")
-            Return False
-        End If
-
+        If Not SashField.AllFilled(cmbapttype, cmbdoctor, cmbprocedurereq, txtdate, cmbtime, txtreason) Then Return False
+        appointmentDate = txtdate.Value.Value
         Return True
     End Function
 
@@ -119,53 +108,5 @@ Public Class DlgAppointment
     Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
         Me.DialogResult = DialogResult.Cancel
         Me.Close()
-    End Sub
-
-    Private Sub cmbapttype_GotFocus(sender As Object, e As EventArgs) Handles cmbapttype.GotFocus
-        HandleFocus(shapeappointmenttype, True)
-    End Sub
-
-    Private Sub cmbapttype_LostFocus(sender As Object, e As EventArgs) Handles cmbapttype.LostFocus
-        HandleFocus(shapeappointmenttype, False)
-    End Sub
-
-    Private Sub cmbdoctor_GotFocus(sender As Object, e As EventArgs) Handles cmbdoctor.GotFocus
-        HandleFocus(shapedoctor, True)
-    End Sub
-
-    Private Sub cmbdoctor_LostFocus(sender As Object, e As EventArgs) Handles cmbdoctor.LostFocus
-        HandleFocus(shapedoctor, False)
-    End Sub
-
-    Private Sub cmbprocedurereq_GotFocus(sender As Object, e As EventArgs) Handles cmbprocedurereq.GotFocus
-        HandleFocus(shapeprocedurereq, True)
-    End Sub
-
-    Private Sub cmbprocedurereq_LostFocus(sender As Object, e As EventArgs) Handles cmbprocedurereq.LostFocus
-        HandleFocus(shapeprocedurereq, False)
-    End Sub
-
-    Private Sub txtdate_GotFocus(sender As Object, e As EventArgs) Handles txtdate.GotFocus
-        HandleFocus(shapedate, True)
-    End Sub
-
-    Private Sub txtdate_LostFocus(sender As Object, e As EventArgs) Handles txtdate.LostFocus
-        HandleFocus(shapedate, False)
-    End Sub
-
-    Private Sub cmbtime_GotFocus(sender As Object, e As EventArgs) Handles cmbtime.GotFocus
-        HandleFocus(shapetime, True)
-    End Sub
-
-    Private Sub cmbtime_LostFocus(sender As Object, e As EventArgs) Handles cmbtime.LostFocus
-        HandleFocus(shapetime, False)
-    End Sub
-
-    Private Sub txtreason_GotFocus(sender As Object, e As EventArgs) Handles txtreason.GotFocus
-        HandleFocus(shapereason, True)
-    End Sub
-
-    Private Sub txtreason_LostFocus(sender As Object, e As EventArgs) Handles txtreason.LostFocus
-        HandleFocus(shapereason, False)
     End Sub
 End Class

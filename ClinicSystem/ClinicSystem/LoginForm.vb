@@ -1,5 +1,6 @@
-﻿Public Class LoginForm
-    Private passwordRevealed As Boolean = False
+﻿Imports Sash.UI.Controls
+
+Public Class LoginForm
     Private adminTableExists As Boolean = True
 
     Private Sub LoginForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -9,36 +10,22 @@
         ' Databases created before v0.1.1 have no admin table yet (see database/upgrade-v0.1.1.sql).
         adminTableExists = CInt(GetValue("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'tbladmin'")) > 0
 
-        ' The password is hidden while typing; the eye icon shows it.
-        piceyeview.Visible = True
-        piceyehide.Visible = False
-        UpdatePasswordMask()
-
         ' Pressing Enter logs in.
         Me.AcceptButton = btnlogin
     End Sub
 
     Public Sub clearfields()
-        txtemail.Clear()
-        txtpassword.Clear()
-        HandleFocus(txtemail, shapeemail, False, "Email")
-        HandleFocus(txtpassword, shapepassword, False, "Password")
-        UpdatePasswordMask()
-    End Sub
-
-    ' The grey "Password" placeholder must stay readable; typed text is masked unless revealed.
-    Private Sub UpdatePasswordMask()
-        txtpassword.UseSystemPasswordChar = Not passwordRevealed AndAlso Not IsPlaceholder(txtpassword, "Password")
+        txtemail.Text = ""
+        txtpassword.Text = ""
+        txtemail.ErrorText = ""
+        txtpassword.ErrorText = ""
     End Sub
 
     Private Sub btnLogin_Click(sender As Object, e As EventArgs) Handles btnlogin.Click
-        Dim login As String = TypedText(txtemail, "Email")
-        Dim password As String = TypedText(txtpassword, "Password")
+        Dim login As String = txtemail.Text.Trim()
+        Dim password As String = txtpassword.Text.Trim()
 
-        If login = "" Or password = "" Then
-            MsgBox("Please enter your email and password.", MsgBoxStyle.Exclamation, "Missing Information")
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtemail, txtpassword) Then Exit Sub
 
         ' Admin accounts are stored (hashed) in tbladmin instead of being hard-coded.
         If adminTableExists Then
@@ -78,7 +65,7 @@
             AppointmentForm.Show()
             AppointmentForm.fill()
         Else
-            MsgBox("Incorrect email or password.", MsgBoxStyle.Critical, "Login Failed")
+            txtemail.Refuse("Incorrect email or password")
         End If
 
     End Sub
@@ -89,37 +76,4 @@
         Me.Hide()
         SignUpForm.Show()
     End Sub
-
-    Private Sub txtemail_GotFocus(sender As Object, e As EventArgs) Handles txtemail.GotFocus
-        HandleFocus(txtemail, shapeemail, True, "Email")
-    End Sub
-
-    Private Sub txtemail_LostFocus(sender As Object, e As EventArgs) Handles txtemail.LostFocus
-        HandleFocus(txtemail, shapeemail, False, "Email")
-    End Sub
-
-    Private Sub txtpassword_GotFocus(sender As Object, e As EventArgs) Handles txtpassword.GotFocus
-        HandleFocus(txtpassword, shapepassword, True, "Password")
-        UpdatePasswordMask()
-    End Sub
-
-    Private Sub txtpassword_LostFocus(sender As Object, e As EventArgs) Handles txtpassword.LostFocus
-        HandleFocus(txtpassword, shapepassword, False, "Password")
-        UpdatePasswordMask()
-    End Sub
-
-    Private Sub piceyeview_Click(sender As Object, e As EventArgs) Handles piceyeview.Click
-        passwordRevealed = True
-        UpdatePasswordMask()
-        piceyeview.Visible = False
-        piceyehide.Visible = True
-    End Sub
-
-    Private Sub piceyehide_Click(sender As Object, e As EventArgs) Handles piceyehide.Click
-        passwordRevealed = False
-        UpdatePasswordMask()
-        piceyeview.Visible = True
-        piceyehide.Visible = False
-    End Sub
-
 End Class
