@@ -23,7 +23,7 @@
 **EverGreen Medical Clinic** is a desktop-based appointment and records management application developed in VB.NET.
 It features user authentication for both admin and patient roles, and supports standard Create, Read, Update, and Delete (CRUD) operations with a MySQL backend.
 
-> **Current version: v0.6.0**. New fields and buttons, and each mistake is explained under its field. See [Releases](https://github.com/nncast/vb.net-clinic-appointment-system/releases) for what changed in each version.
+> **Current version: v0.6.0**. New fields and buttons that explain missing and wrong values right under the field. See [Releases](https://github.com/nncast/vb.net-clinic-appointment-system/releases) for what changed in each version.
 
 <p align="center">
   <img src="assets/screenshots/login.png" width="400" alt="The login window"/>
@@ -39,7 +39,7 @@ It features user authentication for both admin and patient roles, and supports s
 - Role-based access with separate views
 - CRUD functionality for managing appointments and records
 - Adding and editing happen in a dialog, so the list has the whole window and a cancelled edit writes nothing
-- A mistake is explained right under the field it is in, and what you typed stays
+- Missing and wrong values are explained right under their field, and what you typed stays
 - Windows Forms interface that can be resized and maximised: the record list takes the extra room
 - Activity log of every save, edit and delete, naming the admin or patient who did it
 
