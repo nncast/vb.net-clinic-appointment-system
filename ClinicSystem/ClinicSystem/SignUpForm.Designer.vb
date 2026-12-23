@@ -87,7 +87,7 @@ Partial Class SignUpForm
         '
         Me.lblheader.AutoSize = True
         Me.lblheader.Font = New System.Drawing.Font("Candara", 24.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblheader.ForeColor = System.Drawing.Color.FromArgb(CType(CType(72, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(176, Byte), Integer))
+        Me.lblheader.ForeColor = System.Drawing.Color.FromArgb(CType(CType(11, Byte), Integer), CType(CType(122, Byte), Integer), CType(CType(88, Byte), Integer))
         Me.lblheader.Location = New System.Drawing.Point(8, 5)
         Me.lblheader.Name = "lblheader"
         Me.lblheader.Size = New System.Drawing.Size(154, 49)
@@ -100,7 +100,7 @@ Partial Class SignUpForm
         Me.lbllogin.BackColor = System.Drawing.SystemColors.ButtonFace
         Me.lbllogin.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lbllogin.Font = New System.Drawing.Font("Candara", 12.0!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Underline), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbllogin.ForeColor = System.Drawing.Color.FromArgb(CType(CType(72, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(176, Byte), Integer))
+        Me.lbllogin.ForeColor = System.Drawing.Color.FromArgb(CType(CType(11, Byte), Integer), CType(CType(122, Byte), Integer), CType(CType(88, Byte), Integer))
         Me.lbllogin.Location = New System.Drawing.Point(192, 4)
         Me.lbllogin.Name = "lbllogin"
         Me.lbllogin.Size = New System.Drawing.Size(65, 24)
@@ -347,7 +347,7 @@ Partial Class SignUpForm
         'txtprovince
         '
         Me.txtprovince.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtprovince.ForeColor = System.Drawing.Color.Silver
+        Me.txtprovince.ForeColor = System.Drawing.Color.DimGray
         Me.txtprovince.Location = New System.Drawing.Point(220, 57)
         Me.txtprovince.Name = "txtprovince"
         Me.txtprovince.Size = New System.Drawing.Size(158, 25)
@@ -357,7 +357,7 @@ Partial Class SignUpForm
         'txtcity
         '
         Me.txtcity.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtcity.ForeColor = System.Drawing.Color.Silver
+        Me.txtcity.ForeColor = System.Drawing.Color.DimGray
         Me.txtcity.Location = New System.Drawing.Point(28, 58)
         Me.txtcity.Name = "txtcity"
         Me.txtcity.Size = New System.Drawing.Size(158, 25)
@@ -367,7 +367,7 @@ Partial Class SignUpForm
         'txtbarangay
         '
         Me.txtbarangay.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtbarangay.ForeColor = System.Drawing.Color.Silver
+        Me.txtbarangay.ForeColor = System.Drawing.Color.DimGray
         Me.txtbarangay.Location = New System.Drawing.Point(220, 12)
         Me.txtbarangay.Name = "txtbarangay"
         Me.txtbarangay.Size = New System.Drawing.Size(158, 25)
@@ -377,7 +377,7 @@ Partial Class SignUpForm
         'txtstreet
         '
         Me.txtstreet.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtstreet.ForeColor = System.Drawing.Color.Silver
+        Me.txtstreet.ForeColor = System.Drawing.Color.DimGray
         Me.txtstreet.Location = New System.Drawing.Point(28, 13)
         Me.txtstreet.Name = "txtstreet"
         Me.txtstreet.Size = New System.Drawing.Size(158, 25)
@@ -606,7 +606,7 @@ Partial Class SignUpForm
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Candara", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.ForeColor = System.Drawing.Color.Silver
+        Me.Label2.ForeColor = System.Drawing.Color.DimGray
         Me.Label2.Location = New System.Drawing.Point(34, 215)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(94, 18)

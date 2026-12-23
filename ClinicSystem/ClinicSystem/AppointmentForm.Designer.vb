@@ -238,7 +238,7 @@ Partial Class AppointmentForm
         '
         Me.lblgreet.AutoSize = True
         Me.lblgreet.Font = New System.Drawing.Font("Candara", 24.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblgreet.ForeColor = System.Drawing.Color.FromArgb(CType(CType(72, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(176, Byte), Integer))
+        Me.lblgreet.ForeColor = System.Drawing.Color.FromArgb(CType(CType(11, Byte), Integer), CType(CType(122, Byte), Integer), CType(CType(88, Byte), Integer))
         Me.lblgreet.Location = New System.Drawing.Point(8, -4)
         Me.lblgreet.Name = "lblgreet"
         Me.lblgreet.Size = New System.Drawing.Size(347, 49)

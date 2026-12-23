@@ -15,14 +15,14 @@ Module Globals
     Public Sub HandleFocus(txtbox As TextBox, shape As PowerPacks.RectangleShape, isFocused As Boolean, defaultText As String)
         If isFocused Then
             shape.BorderColor = Color.FromArgb(72, 226, 176)
-            If txtbox.Text = defaultText And txtbox.ForeColor = Color.Silver Then
+            If txtbox.Text = defaultText And txtbox.ForeColor = Color.DimGray Then
                 txtbox.Clear()
                 txtbox.ForeColor = Color.Black
             End If
         Else
             shape.BorderColor = Color.Black
             If txtbox.Text.Trim = Nothing Then
-                txtbox.ForeColor = Color.Silver
+                txtbox.ForeColor = Color.DimGray
                 txtbox.Text = defaultText
             End If
         End If
@@ -30,7 +30,7 @@ Module Globals
 
     ' True when the box only shows its grey placeholder text (i.e. nothing was typed).
     Public Function IsPlaceholder(txtbox As TextBox, defaultText As String) As Boolean
-        Return txtbox.ForeColor = Color.Silver AndAlso txtbox.Text = defaultText
+        Return txtbox.ForeColor = Color.DimGray AndAlso txtbox.Text = defaultText
     End Function
 
     ' Text typed into a box with a placeholder, or "" when only the placeholder is showing.
