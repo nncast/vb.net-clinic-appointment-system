@@ -312,7 +312,7 @@ Partial Class PatientForm
         '
         Me.lblheader.AutoSize = True
         Me.lblheader.Font = New System.Drawing.Font("Candara", 24.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblheader.ForeColor = System.Drawing.Color.FromArgb(CType(CType(72, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(176, Byte), Integer))
+        Me.lblheader.ForeColor = System.Drawing.Color.FromArgb(CType(CType(11, Byte), Integer), CType(CType(122, Byte), Integer), CType(CType(88, Byte), Integer))
         Me.lblheader.Location = New System.Drawing.Point(3, 8)
         Me.lblheader.Name = "lblheader"
         Me.lblheader.Size = New System.Drawing.Size(293, 49)

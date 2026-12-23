@@ -150,7 +150,7 @@ Partial Class DlgPatient
         Me.Label12.AutoSize = True
         Me.Label12.BackColor = System.Drawing.Color.White
         Me.Label12.Font = New System.Drawing.Font("Candara", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label12.ForeColor = System.Drawing.Color.Silver
+        Me.Label12.ForeColor = System.Drawing.Color.DimGray
         Me.Label12.Location = New System.Drawing.Point(45, 153)
         Me.Label12.Name = "Label12"
         Me.Label12.Size = New System.Drawing.Size(94, 18)

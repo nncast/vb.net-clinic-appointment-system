@@ -122,7 +122,7 @@ Partial Class DlgAppointment
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Candara", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.ForeColor = System.Drawing.Color.Silver
+        Me.Label3.ForeColor = System.Drawing.Color.DimGray
         Me.Label3.Location = New System.Drawing.Point(100, 87)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(94, 18)

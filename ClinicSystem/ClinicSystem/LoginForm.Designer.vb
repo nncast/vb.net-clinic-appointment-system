@@ -62,7 +62,7 @@ Partial Class LoginForm
         'txtemail
         '
         Me.txtemail.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtemail.ForeColor = System.Drawing.Color.Silver
+        Me.txtemail.ForeColor = System.Drawing.Color.DimGray
         Me.txtemail.Location = New System.Drawing.Point(39, 35)
         Me.txtemail.Name = "txtemail"
         Me.txtemail.Size = New System.Drawing.Size(316, 25)
@@ -72,7 +72,7 @@ Partial Class LoginForm
         'txtpassword
         '
         Me.txtpassword.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtpassword.ForeColor = System.Drawing.Color.Silver
+        Me.txtpassword.ForeColor = System.Drawing.Color.DimGray
         Me.txtpassword.Location = New System.Drawing.Point(39, 84)
         Me.txtpassword.Name = "txtpassword"
         Me.txtpassword.Size = New System.Drawing.Size(281, 25)
@@ -197,7 +197,7 @@ Partial Class LoginForm
         'lblgreet2
         '
         Me.lblgreet2.AutoSize = True
-        Me.lblgreet2.ForeColor = System.Drawing.Color.DarkGray
+        Me.lblgreet2.ForeColor = System.Drawing.Color.DimGray
         Me.lblgreet2.Location = New System.Drawing.Point(487, 153)
         Me.lblgreet2.Name = "lblgreet2"
         Me.lblgreet2.Size = New System.Drawing.Size(171, 24)
@@ -239,7 +239,7 @@ Partial Class LoginForm
         Me.lblsignup.BackColor = System.Drawing.SystemColors.Control
         Me.lblsignup.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblsignup.Font = New System.Drawing.Font("Candara", 12.0!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Underline), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblsignup.ForeColor = System.Drawing.Color.FromArgb(CType(CType(72, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(176, Byte), Integer))
+        Me.lblsignup.ForeColor = System.Drawing.Color.FromArgb(CType(CType(11, Byte), Integer), CType(CType(122, Byte), Integer), CType(CType(88, Byte), Integer))
         Me.lblsignup.Location = New System.Drawing.Point(705, 473)
         Me.lblsignup.Name = "lblsignup"
         Me.lblsignup.Size = New System.Drawing.Size(79, 24)
