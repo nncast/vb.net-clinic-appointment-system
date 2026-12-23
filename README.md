@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.5.2-2BB98A?style=flat-square" alt="version">
+  <img src="https://img.shields.io/badge/version-0.6.0-2BB98A?style=flat-square" alt="version">
   <img src="https://img.shields.io/badge/status-complete-1A7F37?style=flat-square" alt="status">
   <img src="https://img.shields.io/badge/VB.NET-Windows_Forms-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="VB.NET">
   <img src="https://img.shields.io/badge/.NET_Framework-4.8.1-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET Framework">
@@ -11,9 +11,9 @@
 </p>
 
 <p align="center">
-  <b>Download v0.5.2:</b>
-  <a href="https://github.com/nncast/vb.net-clinic-appointment-system/releases/download/v0.5.2/ClinicSystem-v0.5.2-Windows.zip">Windows (.zip)</a> ·
-  <a href="https://github.com/nncast/vb.net-clinic-appointment-system/archive/refs/tags/v0.5.2.zip">Source (.zip)</a> ·
+  <b>Download v0.6.0:</b>
+  <a href="https://github.com/nncast/vb.net-clinic-appointment-system/releases/download/v0.6.0/ClinicSystem-v0.6.0-Windows.zip">Windows (.zip)</a> ·
+  <a href="https://github.com/nncast/vb.net-clinic-appointment-system/archive/refs/tags/v0.6.0.zip">Source (.zip)</a> ·
   <a href="https://www.youtube.com/watch?v=6MIb-sQymHw">Preview Video</a> |
   <a href="https://github.com/nncast/vb.net-clinic-appointment-system/releases">All releases</a>
 </p>
@@ -23,7 +23,7 @@
 **EverGreen Medical Clinic** is a desktop-based appointment and records management application developed in VB.NET.
 It features user authentication for both admin and patient roles, and supports standard Create, Read, Update, and Delete (CRUD) operations with a MySQL backend.
 
-> **Current version: v0.5.2** — a maintenance release: the copyright notice now reads 2026. See [Releases](https://github.com/nncast/vb.net-clinic-appointment-system/releases) for what changed in each version.
+> **Current version: v0.6.0**. New fields and buttons, and each mistake is explained under its field. See [Releases](https://github.com/nncast/vb.net-clinic-appointment-system/releases) for what changed in each version.
 
 <p align="center">
   <img src="assets/screenshots/login.png" width="400" alt="The login window"/>
@@ -69,14 +69,14 @@ It features user authentication for both admin and patient roles, and supports s
 
 **Windows build (no Visual Studio needed)**
 
-1. Download [`ClinicSystem-v0.5.2-Windows.zip`](https://github.com/nncast/vb.net-clinic-appointment-system/releases/download/v0.5.2/ClinicSystem-v0.5.2-Windows.zip) from the [v0.5.2 release](https://github.com/nncast/vb.net-clinic-appointment-system/releases/tag/v0.5.2) and extract it.
+1. Download [`ClinicSystem-v0.6.0-Windows.zip`](https://github.com/nncast/vb.net-clinic-appointment-system/releases/download/v0.6.0/ClinicSystem-v0.6.0-Windows.zip) from the [v0.6.0 release](https://github.com/nncast/vb.net-clinic-appointment-system/releases/tag/v0.6.0) and extract it.
 2. Start MySQL (XAMPP, WAMP, or another server) and import `database/clinic.sql` from the extracted folder.
 3. If your MySQL server, port, user or password differ from `localhost:3306` / `root` / no password, open `ClinicSystem.exe.config` in Notepad and edit the `ClinicDb` connection string.
 4. Run `ClinicSystem.exe`.
 
 **From source**
 
-1. Clone the repository, or download the [source .zip](https://github.com/nncast/vb.net-clinic-appointment-system/archive/refs/tags/v0.5.2.zip).
+1. Clone the repository, or download the [source .zip](https://github.com/nncast/vb.net-clinic-appointment-system/archive/refs/tags/v0.6.0.zip).
    ```bash
    git clone https://github.com/nncast/vb.net-clinic-appointment-system.git
    ```
