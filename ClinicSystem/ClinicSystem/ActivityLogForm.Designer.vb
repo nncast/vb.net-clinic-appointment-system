@@ -27,7 +27,7 @@ Partial Class ActivityLogForm
         Me.lblheading = New System.Windows.Forms.Label()
         Me.lblsearch = New System.Windows.Forms.Label()
         Me.txtsearch = New System.Windows.Forms.TextBox()
-        Me.btnclose = New System.Windows.Forms.Button()
+        Me.btnclose = New Sash.UI.Controls.SashButton()
         Me.SuspendLayout()
         '
         'lblheading
@@ -105,16 +105,12 @@ Partial Class ActivityLogForm
         'btnclose
         '
         Me.btnclose.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnclose.BackColor = System.Drawing.Color.Black
-        Me.btnclose.FlatAppearance.BorderColor = System.Drawing.Color.Black
-        Me.btnclose.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnclose.ForeColor = System.Drawing.Color.White
         Me.btnclose.Location = New System.Drawing.Point(744, 460)
         Me.btnclose.Name = "btnclose"
         Me.btnclose.Size = New System.Drawing.Size(118, 32)
         Me.btnclose.TabIndex = 2
         Me.btnclose.Text = "Close"
-        Me.btnclose.UseVisualStyleBackColor = False
+        Me.btnclose.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'ActivityLogForm
         '
@@ -145,5 +141,5 @@ Partial Class ActivityLogForm
     Friend WithEvents lblheading As System.Windows.Forms.Label
     Friend WithEvents lblsearch As System.Windows.Forms.Label
     Friend WithEvents txtsearch As System.Windows.Forms.TextBox
-    Friend WithEvents btnclose As System.Windows.Forms.Button
+    Friend WithEvents btnclose As Sash.UI.Controls.SashButton
 End Class

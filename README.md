@@ -26,10 +26,11 @@ It features user authentication for both admin and patient roles, and supports s
 > **Current version: v0.5.2** — a maintenance release: the copyright notice now reads 2026. See [Releases](https://github.com/nncast/vb.net-clinic-appointment-system/releases) for what changed in each version.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/b0ef62a7-9969-4477-9770-40528ea2c88e" width="400"/>
-  <img src="https://github.com/user-attachments/assets/ef117bb6-77a3-4b42-8c0a-7478fe70361e" width="400"/>
-  <img src="https://github.com/user-attachments/assets/e998522e-cc70-4b1d-89fa-7a1281b15d7d" width="400"/>
-  <img src="https://github.com/user-attachments/assets/f23f7feb-d554-43c9-abcd-7d10952970a1" width="400"/>
+  <img src="assets/screenshots/login.png" width="400" alt="The login window"/>
+  <img src="assets/screenshots/signup.png" width="400" alt="Sign up form for patients"/>
+  <img src="assets/screenshots/patients.png" width="400" alt="Patient records, seen by the admin"/>
+  <img src="assets/screenshots/appointments.png" width="400" alt="Appointments of a patient"/>
+  <img src="assets/screenshots/dialog-appointment.png" width="400" alt="The new appointment dialog"/>
 </p>
 
 ## Features
@@ -38,6 +39,7 @@ It features user authentication for both admin and patient roles, and supports s
 - Role-based access with separate views
 - CRUD functionality for managing appointments and records
 - Adding and editing happen in a dialog, so the list has the whole window and a cancelled edit writes nothing
+- A mistake is explained right under the field it is in, and what you typed stays
 - Windows Forms interface that can be resized and maximised: the record list takes the extra room
 - Activity log of every save, edit and delete, naming the admin or patient who did it
 
@@ -46,7 +48,7 @@ It features user authentication for both admin and patient roles, and supports s
 | Category | Details |
 | --- | --- |
 | Language | Visual Basic .NET |
-| UI | Windows Forms |
+| UI | Windows Forms, with [Sash.UI](https://github.com/nncast/sash/tree/main/ui) fields and buttons |
 | Framework | .NET Framework 4.8.1 |
 | Database | MySQL / MariaDB (XAMPP or WAMP) — database `clinic` |
 | Driver | MySql.Data (MySQL Connector/NET) |
@@ -61,6 +63,7 @@ It features user authentication for both admin and patient roles, and supports s
 | XAMPP or WAMP (for MySQL) | [XAMPP](https://www.apachefriends.org/index.html) · [WAMP](https://www.wampserver.com/en/) |
 | SQLYog or any MySQL client | [SQLYog](https://github.com/webyog/sqlyog-community/wiki/Downloads) |
 | MySQL .NET Connector (`MySql.Data.dll`) | Included in `lib/` (from [Connector/NET](https://dev.mysql.com/downloads/connector/net/)) |
+| Sash.UI (`Sash.UI.dll`) | Included in `lib/` (from [Sash](https://github.com/nncast/sash/releases)) |
 
 ## Setup and run instructions
 

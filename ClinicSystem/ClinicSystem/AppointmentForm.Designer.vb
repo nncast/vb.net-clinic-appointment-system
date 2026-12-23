@@ -22,18 +22,9 @@ Partial Class AppointmentForm
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.btnnew = New System.Windows.Forms.Button()
-        Me.ShapeContainer3 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
-        Me.RectangleShape4 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.Panel6 = New System.Windows.Forms.Panel()
-        Me.btndelete = New System.Windows.Forms.Button()
-        Me.ShapeContainer7 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
-        Me.RectangleShape7 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.Panel7 = New System.Windows.Forms.Panel()
-        Me.btnupdate = New System.Windows.Forms.Button()
-        Me.ShapeContainer8 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
-        Me.RectangleShape8 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
+        Me.btnnew = New Sash.UI.Controls.SashButton()
+        Me.btndelete = New Sash.UI.Controls.SashButton()
+        Me.btnupdate = New Sash.UI.Controls.SashButton()
         Me.appointmentlist = New System.Windows.Forms.ListView()
         Me.number = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.apttype = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
@@ -46,141 +37,35 @@ Partial Class AppointmentForm
         Me.lblgreet = New System.Windows.Forms.Label()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.piclogout = New System.Windows.Forms.PictureBox()
-        Me.Panel2.SuspendLayout()
-        Me.Panel6.SuspendLayout()
-        Me.Panel7.SuspendLayout()
         Me.Panel1.SuspendLayout()
         CType(Me.piclogout, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
-        'Panel2
-        '
-        Me.Panel2.Controls.Add(Me.btnnew)
-        Me.Panel2.Controls.Add(Me.ShapeContainer3)
-        Me.Panel2.Location = New System.Drawing.Point(30, 86)
-        Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(141, 63)
-        Me.Panel2.TabIndex = 20
-        '
         'btnnew
         '
-        Me.btnnew.BackColor = System.Drawing.Color.Black
-        Me.btnnew.FlatAppearance.BorderColor = System.Drawing.Color.Black
-        Me.btnnew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnnew.ForeColor = System.Drawing.Color.White
-        Me.btnnew.Location = New System.Drawing.Point(10, 10)
+        Me.btnnew.Location = New System.Drawing.Point(40, 96)
         Me.btnnew.Name = "btnnew"
         Me.btnnew.Size = New System.Drawing.Size(118, 37)
-        Me.btnnew.TabIndex = 7
+        Me.btnnew.TabIndex = 20
         Me.btnnew.Text = "Add"
-        Me.btnnew.UseVisualStyleBackColor = False
-        '
-        'ShapeContainer3
-        '
-        Me.ShapeContainer3.Location = New System.Drawing.Point(0, 0)
-        Me.ShapeContainer3.Margin = New System.Windows.Forms.Padding(0)
-        Me.ShapeContainer3.Name = "ShapeContainer3"
-        Me.ShapeContainer3.Shapes.AddRange(New Microsoft.VisualBasic.PowerPacks.Shape() {Me.RectangleShape4})
-        Me.ShapeContainer3.Size = New System.Drawing.Size(141, 63)
-        Me.ShapeContainer3.TabIndex = 1
-        Me.ShapeContainer3.TabStop = False
-        '
-        'RectangleShape4
-        '
-        Me.RectangleShape4.BackColor = System.Drawing.Color.Black
-        Me.RectangleShape4.BorderColor = System.Drawing.Color.Black
-        Me.RectangleShape4.CornerRadius = 10
-        Me.RectangleShape4.FillColor = System.Drawing.Color.Black
-        Me.RectangleShape4.FillStyle = Microsoft.VisualBasic.PowerPacks.FillStyle.Solid
-        Me.RectangleShape4.Location = New System.Drawing.Point(3, 4)
-        Me.RectangleShape4.Name = "RectangleShape3"
-        Me.RectangleShape4.Size = New System.Drawing.Size(130, 46)
-        '
-        'Panel6
-        '
-        Me.Panel6.Controls.Add(Me.btndelete)
-        Me.Panel6.Controls.Add(Me.ShapeContainer7)
-        Me.Panel6.Location = New System.Drawing.Point(320, 86)
-        Me.Panel6.Name = "Panel6"
-        Me.Panel6.Size = New System.Drawing.Size(141, 63)
-        Me.Panel6.TabIndex = 21
         '
         'btndelete
         '
-        Me.btndelete.BackColor = System.Drawing.Color.Black
-        Me.btndelete.FlatAppearance.BorderColor = System.Drawing.Color.Black
-        Me.btndelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btndelete.ForeColor = System.Drawing.Color.White
-        Me.btndelete.Location = New System.Drawing.Point(10, 10)
+        Me.btndelete.Location = New System.Drawing.Point(330, 96)
         Me.btndelete.Name = "btndelete"
         Me.btndelete.Size = New System.Drawing.Size(118, 37)
-        Me.btndelete.TabIndex = 9
+        Me.btndelete.TabIndex = 21
         Me.btndelete.Text = "Delete"
-        Me.btndelete.UseVisualStyleBackColor = False
-        '
-        'ShapeContainer7
-        '
-        Me.ShapeContainer7.Location = New System.Drawing.Point(0, 0)
-        Me.ShapeContainer7.Margin = New System.Windows.Forms.Padding(0)
-        Me.ShapeContainer7.Name = "ShapeContainer7"
-        Me.ShapeContainer7.Shapes.AddRange(New Microsoft.VisualBasic.PowerPacks.Shape() {Me.RectangleShape7})
-        Me.ShapeContainer7.Size = New System.Drawing.Size(141, 63)
-        Me.ShapeContainer7.TabIndex = 1
-        Me.ShapeContainer7.TabStop = False
-        '
-        'RectangleShape7
-        '
-        Me.RectangleShape7.BackColor = System.Drawing.Color.Black
-        Me.RectangleShape7.BorderColor = System.Drawing.Color.Black
-        Me.RectangleShape7.CornerRadius = 10
-        Me.RectangleShape7.FillColor = System.Drawing.Color.Black
-        Me.RectangleShape7.FillStyle = Microsoft.VisualBasic.PowerPacks.FillStyle.Solid
-        Me.RectangleShape7.Location = New System.Drawing.Point(3, 4)
-        Me.RectangleShape7.Name = "RectangleShape3"
-        Me.RectangleShape7.Size = New System.Drawing.Size(130, 46)
-        '
-        'Panel7
-        '
-        Me.Panel7.Controls.Add(Me.btnupdate)
-        Me.Panel7.Controls.Add(Me.ShapeContainer8)
-        Me.Panel7.Location = New System.Drawing.Point(175, 86)
-        Me.Panel7.Name = "Panel7"
-        Me.Panel7.Size = New System.Drawing.Size(141, 63)
-        Me.Panel7.TabIndex = 21
+        Me.btndelete.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btnupdate
         '
-        Me.btnupdate.BackColor = System.Drawing.Color.Black
-        Me.btnupdate.FlatAppearance.BorderColor = System.Drawing.Color.Black
-        Me.btnupdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnupdate.ForeColor = System.Drawing.Color.White
-        Me.btnupdate.Location = New System.Drawing.Point(10, 10)
+        Me.btnupdate.Location = New System.Drawing.Point(185, 96)
         Me.btnupdate.Name = "btnupdate"
         Me.btnupdate.Size = New System.Drawing.Size(118, 37)
-        Me.btnupdate.TabIndex = 8
+        Me.btnupdate.TabIndex = 21
         Me.btnupdate.Text = "Update"
-        Me.btnupdate.UseVisualStyleBackColor = False
-        '
-        'ShapeContainer8
-        '
-        Me.ShapeContainer8.Location = New System.Drawing.Point(0, 0)
-        Me.ShapeContainer8.Margin = New System.Windows.Forms.Padding(0)
-        Me.ShapeContainer8.Name = "ShapeContainer8"
-        Me.ShapeContainer8.Shapes.AddRange(New Microsoft.VisualBasic.PowerPacks.Shape() {Me.RectangleShape8})
-        Me.ShapeContainer8.Size = New System.Drawing.Size(141, 63)
-        Me.ShapeContainer8.TabIndex = 1
-        Me.ShapeContainer8.TabStop = False
-        '
-        'RectangleShape8
-        '
-        Me.RectangleShape8.BackColor = System.Drawing.Color.Black
-        Me.RectangleShape8.BorderColor = System.Drawing.Color.Black
-        Me.RectangleShape8.CornerRadius = 10
-        Me.RectangleShape8.FillColor = System.Drawing.Color.Black
-        Me.RectangleShape8.FillStyle = Microsoft.VisualBasic.PowerPacks.FillStyle.Solid
-        Me.RectangleShape8.Location = New System.Drawing.Point(3, 4)
-        Me.RectangleShape8.Name = "RectangleShape3"
-        Me.RectangleShape8.Size = New System.Drawing.Size(130, 46)
+        Me.btnupdate.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'appointmentlist
         '
@@ -272,11 +157,11 @@ Partial Class AppointmentForm
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.SystemColors.Control
         Me.ClientSize = New System.Drawing.Size(922, 548)
+        Me.Controls.Add(Me.btndelete)
+        Me.Controls.Add(Me.btnupdate)
+        Me.Controls.Add(Me.btnnew)
         Me.Controls.Add(Me.piclogout)
         Me.Controls.Add(Me.appointmentlist)
-        Me.Controls.Add(Me.Panel7)
-        Me.Controls.Add(Me.Panel6)
-        Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Panel1)
         Me.Font = New System.Drawing.Font("Candara", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable
@@ -284,9 +169,6 @@ Partial Class AppointmentForm
         Me.Name = "AppointmentForm"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "EverGreen/AppointmentForm"
-        Me.Panel2.ResumeLayout(False)
-        Me.Panel6.ResumeLayout(False)
-        Me.Panel7.ResumeLayout(False)
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
         CType(Me.piclogout, System.ComponentModel.ISupportInitialize).EndInit()
@@ -294,18 +176,9 @@ Partial Class AppointmentForm
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents btnnew As System.Windows.Forms.Button
-    Friend WithEvents ShapeContainer3 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
-    Friend WithEvents RectangleShape4 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents Panel6 As System.Windows.Forms.Panel
-    Friend WithEvents btndelete As System.Windows.Forms.Button
-    Friend WithEvents ShapeContainer7 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
-    Friend WithEvents RectangleShape7 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents Panel7 As System.Windows.Forms.Panel
-    Friend WithEvents btnupdate As System.Windows.Forms.Button
-    Friend WithEvents ShapeContainer8 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
-    Friend WithEvents RectangleShape8 As Microsoft.VisualBasic.PowerPacks.RectangleShape
+    Friend WithEvents btnnew As Sash.UI.Controls.SashButton
+    Friend WithEvents btndelete As Sash.UI.Controls.SashButton
+    Friend WithEvents btnupdate As Sash.UI.Controls.SashButton
     Friend WithEvents appointmentlist As System.Windows.Forms.ListView
     Friend WithEvents number As System.Windows.Forms.ColumnHeader
     Friend WithEvents apttype As System.Windows.Forms.ColumnHeader

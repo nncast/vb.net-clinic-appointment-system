@@ -23,18 +23,10 @@ Partial Class LoginForm
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.lblgreet = New System.Windows.Forms.Label()
-        Me.txtemail = New System.Windows.Forms.TextBox()
-        Me.txtpassword = New System.Windows.Forms.TextBox()
-        Me.RectangleShape3 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.shapepassword = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.shapeemail = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btnlogin = New System.Windows.Forms.Button()
+        Me.txtemail = New Sash.UI.Controls.SashTextBox()
+        Me.txtpassword = New Sash.UI.Controls.SashTextBox()
+        Me.btnlogin = New Sash.UI.Controls.SashButton()
         Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.piceyeview = New System.Windows.Forms.PictureBox()
-        Me.piceyehide = New System.Windows.Forms.PictureBox()
-        Me.ShapeContainer2 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.ShapeContainer3 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.lblgreet2 = New System.Windows.Forms.Label()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
@@ -43,9 +35,6 @@ Partial Class LoginForm
         Me.lblquestion = New System.Windows.Forms.Label()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.Panel1.SuspendLayout()
-        CType(Me.piceyeview, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.piceyehide, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.Panel2.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -61,138 +50,39 @@ Partial Class LoginForm
         '
         'txtemail
         '
-        Me.txtemail.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtemail.ForeColor = System.Drawing.Color.DimGray
-        Me.txtemail.Location = New System.Drawing.Point(39, 35)
+        Me.txtemail.LabelText = "Email"
+        Me.txtemail.Location = New System.Drawing.Point(23, 4)
         Me.txtemail.Name = "txtemail"
-        Me.txtemail.Size = New System.Drawing.Size(316, 25)
-        Me.txtemail.TabIndex = 1
-        Me.txtemail.Text = "Email"
+        Me.txtemail.Size = New System.Drawing.Size(341, 84)
+        Me.txtemail.TabIndex = 0
         '
         'txtpassword
         '
-        Me.txtpassword.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtpassword.ForeColor = System.Drawing.Color.DimGray
-        Me.txtpassword.Location = New System.Drawing.Point(39, 84)
+        Me.txtpassword.LabelText = "Password"
+        Me.txtpassword.Location = New System.Drawing.Point(23, 94)
         Me.txtpassword.Name = "txtpassword"
-        Me.txtpassword.Size = New System.Drawing.Size(281, 25)
-        Me.txtpassword.TabIndex = 2
-        Me.txtpassword.Text = "Password"
-        '
-        'RectangleShape3
-        '
-        Me.RectangleShape3.BackColor = System.Drawing.Color.Black
-        Me.RectangleShape3.BorderColor = System.Drawing.Color.Black
-        Me.RectangleShape3.CornerRadius = 20
-        Me.RectangleShape3.FillColor = System.Drawing.Color.Black
-        Me.RectangleShape3.FillStyle = Microsoft.VisualBasic.PowerPacks.FillStyle.Solid
-        Me.RectangleShape3.Location = New System.Drawing.Point(20, 4)
-        Me.RectangleShape3.Name = "RectangleShape3"
-        Me.RectangleShape3.Size = New System.Drawing.Size(340, 46)
-        '
-        'shapepassword
-        '
-        Me.shapepassword.BorderColor = System.Drawing.Color.Black
-        Me.shapepassword.CornerRadius = 10
-        Me.shapepassword.FillColor = System.Drawing.Color.White
-        Me.shapepassword.FillStyle = Microsoft.VisualBasic.PowerPacks.FillStyle.Solid
-        Me.shapepassword.Location = New System.Drawing.Point(20, 75)
-        Me.shapepassword.Name = "shapepassword"
-        Me.shapepassword.Size = New System.Drawing.Size(340, 37)
-        '
-        'shapeemail
-        '
-        Me.shapeemail.BorderColor = System.Drawing.Color.Black
-        Me.shapeemail.CornerRadius = 10
-        Me.shapeemail.FillColor = System.Drawing.Color.White
-        Me.shapeemail.FillStyle = Microsoft.VisualBasic.PowerPacks.FillStyle.Solid
-        Me.shapeemail.Location = New System.Drawing.Point(20, 25)
-        Me.shapeemail.Name = "shapeemail"
-        Me.shapeemail.Size = New System.Drawing.Size(340, 37)
+        Me.txtpassword.Size = New System.Drawing.Size(341, 84)
+        Me.txtpassword.TabIndex = 1
+        Me.txtpassword.UseSystemPasswordChar = True
         '
         'btnlogin
         '
-        Me.btnlogin.BackColor = System.Drawing.Color.Black
-        Me.btnlogin.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnlogin.FlatAppearance.BorderColor = System.Drawing.Color.Black
-        Me.btnlogin.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Black
-        Me.btnlogin.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Black
-        Me.btnlogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnlogin.ForeColor = System.Drawing.Color.White
-        Me.btnlogin.Location = New System.Drawing.Point(39, 4)
+        Me.btnlogin.Location = New System.Drawing.Point(23, 190)
         Me.btnlogin.Name = "btnlogin"
-        Me.btnlogin.Size = New System.Drawing.Size(305, 47)
-        Me.btnlogin.TabIndex = 4
+        Me.btnlogin.Size = New System.Drawing.Size(341, 47)
+        Me.btnlogin.TabIndex = 2
         Me.btnlogin.Text = "Login"
-        Me.btnlogin.UseVisualStyleBackColor = False
         '
         'Panel1
         '
-        Me.Panel1.BackColor = System.Drawing.Color.Transparent
-        Me.Panel1.Controls.Add(Me.piceyeview)
-        Me.Panel1.Controls.Add(Me.piceyehide)
+        Me.Panel1.BackColor = System.Drawing.Color.White
+        Me.Panel1.Controls.Add(Me.btnlogin)
         Me.Panel1.Controls.Add(Me.txtpassword)
         Me.Panel1.Controls.Add(Me.txtemail)
-        Me.Panel1.Controls.Add(Me.ShapeContainer2)
-        Me.Panel1.Location = New System.Drawing.Point(471, 182)
+        Me.Panel1.Location = New System.Drawing.Point(471, 184)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(375, 139)
+        Me.Panel1.Size = New System.Drawing.Size(375, 246)
         Me.Panel1.TabIndex = 11
-        '
-        'piceyeview
-        '
-        Me.piceyeview.BackColor = System.Drawing.Color.Transparent
-        Me.piceyeview.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.piceyeview.Image = Global.ClinicSystem.My.Resources.Resources.view
-        Me.piceyeview.Location = New System.Drawing.Point(323, 79)
-        Me.piceyeview.Name = "piceyeview"
-        Me.piceyeview.Size = New System.Drawing.Size(32, 31)
-        Me.piceyeview.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
-        Me.piceyeview.TabIndex = 7
-        Me.piceyeview.TabStop = False
-        Me.piceyeview.Visible = False
-        '
-        'piceyehide
-        '
-        Me.piceyehide.BackColor = System.Drawing.Color.Transparent
-        Me.piceyehide.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.piceyehide.Image = Global.ClinicSystem.My.Resources.Resources.hide
-        Me.piceyehide.Location = New System.Drawing.Point(323, 79)
-        Me.piceyehide.Name = "piceyehide"
-        Me.piceyehide.Size = New System.Drawing.Size(32, 31)
-        Me.piceyehide.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
-        Me.piceyehide.TabIndex = 8
-        Me.piceyehide.TabStop = False
-        '
-        'ShapeContainer2
-        '
-        Me.ShapeContainer2.Location = New System.Drawing.Point(0, 0)
-        Me.ShapeContainer2.Margin = New System.Windows.Forms.Padding(0)
-        Me.ShapeContainer2.Name = "ShapeContainer2"
-        Me.ShapeContainer2.Shapes.AddRange(New Microsoft.VisualBasic.PowerPacks.Shape() {Me.shapepassword, Me.shapeemail})
-        Me.ShapeContainer2.Size = New System.Drawing.Size(375, 139)
-        Me.ShapeContainer2.TabIndex = 9
-        Me.ShapeContainer2.TabStop = False
-        '
-        'Panel2
-        '
-        Me.Panel2.BackColor = System.Drawing.Color.Transparent
-        Me.Panel2.Controls.Add(Me.btnlogin)
-        Me.Panel2.Controls.Add(Me.ShapeContainer3)
-        Me.Panel2.Location = New System.Drawing.Point(471, 327)
-        Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(375, 59)
-        Me.Panel2.TabIndex = 12
-        '
-        'ShapeContainer3
-        '
-        Me.ShapeContainer3.Location = New System.Drawing.Point(0, 0)
-        Me.ShapeContainer3.Margin = New System.Windows.Forms.Padding(0)
-        Me.ShapeContainer3.Name = "ShapeContainer3"
-        Me.ShapeContainer3.Shapes.AddRange(New Microsoft.VisualBasic.PowerPacks.Shape() {Me.RectangleShape3})
-        Me.ShapeContainer3.Size = New System.Drawing.Size(375, 59)
-        Me.ShapeContainer3.TabIndex = 0
-        Me.ShapeContainer3.TabStop = False
         '
         'lblgreet2
         '
@@ -281,7 +171,6 @@ Partial Class LoginForm
         Me.Controls.Add(Me.lblgreet2)
         Me.Controls.Add(Me.lblgreet)
         Me.Controls.Add(Me.Panel1)
-        Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.ShapeContainer1)
         Me.Font = New System.Drawing.Font("Candara", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow
@@ -291,28 +180,17 @@ Partial Class LoginForm
         Me.Text = "EverGreen/LoginForm"
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
-        CType(Me.piceyeview, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.piceyehide, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.Panel2.ResumeLayout(False)
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
     Friend WithEvents lblgreet As System.Windows.Forms.Label
-    Friend WithEvents txtemail As System.Windows.Forms.TextBox
-    Friend WithEvents txtpassword As System.Windows.Forms.TextBox
-    Friend WithEvents shapepassword As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents shapeemail As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents btnlogin As System.Windows.Forms.Button
-    Friend WithEvents RectangleShape3 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents piceyeview As System.Windows.Forms.PictureBox
+    Friend WithEvents txtemail As Sash.UI.Controls.SashTextBox
+    Friend WithEvents txtpassword As Sash.UI.Controls.SashTextBox
+    Friend WithEvents btnlogin As Sash.UI.Controls.SashButton
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents ShapeContainer2 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
-    Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents ShapeContainer3 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents lblgreet2 As System.Windows.Forms.Label
-    Friend WithEvents piceyehide As System.Windows.Forms.PictureBox
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape2 As Microsoft.VisualBasic.PowerPacks.RectangleShape
